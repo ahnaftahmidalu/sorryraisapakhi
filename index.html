@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorry...</title>
+<meta name="claude:search" content="A black, softly glowing apology page styled as an incoming phone call. The visitor answers the call, reads a heartfelt sorry letter that lights up as they scroll, and reaches a ringing phone asking for a call back. Like a digital sorry card.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0909">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--ink:#f6eee9;--soft:#b9aca6;--glow:#ffd98a;--red:#ff4d5e;--green:#2fcf5f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b0909;color:var(--ink);font:500 20px/1.7 Nunito,system-ui,sans-serif;overflow-x:clip}
+body.ringing{overflow:hidden}
+h1,h2,p{margin:0}
+h1,h2{font-weight:900;line-height:1.15;text-shadow:0 0 14px #ffe9bd99,0 0 46px #ffc56b66}
+button,a{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--glow);outline-offset:5px}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+
+/* incoming call */
+#call{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:20px;text-align:center;padding:9svh 24px 7svh;background:radial-gradient(circle at 50% 42%,#3a201a 0,#0b090900 58%),#0b0909;transition:opacity .9s,visibility .9s}
+#call.gone{opacity:0;visibility:hidden}
+#call h1{font-size:clamp(56px,16vw,92px)}
+#call .small{color:var(--soft);font-size:19px}
+.face{position:relative;margin-bottom:64px;display:grid;place-items:center;width:min(44vw,24svh,210px);aspect-ratio:1}
+.face svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 34px #ff9d5c73)}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #ffc98a80;animation:ring 2.6s ease-out infinite}
+.ring::after{animation-delay:1.3s}
+@keyframes ring{to{transform:scale(1.75);opacity:0}}
+.tear{animation:tear 3.4s ease-in infinite}
+@keyframes tear{0%,25%{transform:translateY(-4px);opacity:0}40%{opacity:1}85%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.keys{display:flex;justify-content:center;gap:clamp(70px,24vw,130px)}
+.keys button{display:grid;justify-items:center;gap:8px;font-size:17px}
+.keys button{position:relative}
+.hint{position:absolute;left:50%;bottom:calc(100% + 10px);display:grid;justify-items:center;gap:4px;width:max-content;translate:-50% 0;animation:point 1.1s ease-in-out infinite}
+.hint b{padding:5px 16px;border-radius:20px;background:#fff;color:#14602c;font-size:18px;font-weight:900;box-shadow:0 0 24px #2fcf5f99}
+.hint svg{width:30px;height:34px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #2fcf5f)}
+@keyframes point{50%{transform:translateY(-10px)}}
+.dot{display:grid;place-items:center;width:74px;height:74px;border-radius:50%}
+.dot svg{width:34px;height:34px;fill:#fff}
+#no .dot{background:#e5394a}#no svg{transform:rotate(135deg)}
+#yes .dot{background:#1fa84a;box-shadow:0 0 30px #2fcf5f80;animation:buzz 1.7s infinite}
+@keyframes buzz{0%,45%,100%{transform:none}10%,30%{transform:rotate(-10deg)}20%,40%{transform:rotate(10deg)}}
+
+/* the letter, heard as a call */
+#bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;background:#0b0909;font-size:16px;font-weight:700}
+#bar i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+#bar span{font-variant-numeric:tabular-nums;color:var(--soft)}
+#letter{max-width:660px;margin:0 auto;padding:16svh 24px 12svh;font-size:clamp(21px,2.6vw,25px);line-height:1.65}
+#letter p+p{margin-top:2.2em}
+#letter p{opacity:.28;transition:opacity 1.1s,text-shadow 1.1s}
+#letter p.on{opacity:1;text-shadow:0 0 26px #ffd98a40}
+
+/* the ask */
+#ask{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;text-align:center;padding:70px 24px;background:radial-gradient(circle at 50% 36%,#3a201a 0,#0b090900 60%)}
+#ask h2{font-size:clamp(38px,8vw,72px);max-width:13em;text-wrap:balance}
+.phone{width:min(38vw,170px);animation:buzz 1.7s infinite}
+.phone{fill:none;stroke:#fff;stroke-width:1.1;stroke-linejoin:round;filter:drop-shadow(0 0 10px #ffd98a)}
+#dial{display:inline-flex;align-items:center;gap:12px;min-height:62px;padding:10px 34px;border-radius:40px;background:#1a8a3d;color:#fff;font-weight:900;font-size:22px;text-decoration:none;box-shadow:0 0 34px #2fcf5f66}
+#dial svg{width:26px;fill:#fff}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="ringing">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol></svg>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<div id="call">
+  <div><h1>Sorry...</h1><p class="small" id="state" role="status">is calling you</p></div>
+  <div class="face ring">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><radialGradient id="g" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#ffe27a"/><stop offset=".6" stop-color="#f7b52f"/><stop offset="1" stop-color="#e0702c"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="96" fill="url(#g)"/>
+      <g fill="none" stroke="#5b2c10" stroke-width="8" stroke-linecap="round">
+        <path d="M40 82Q58 76 70 60M160 82Q142 76 130 60"/><path d="M42 104Q60 122 80 108M158 104Q140 122 120 108"/><path d="M80 152Q100 138 120 152"/></g>
+      <path class="tear" d="M58 120c-9 13-10 22 0 22s9-9 0-22z" fill="#8fd6ff"/>
+    </svg>
+  </div>
+  <div class="keys">
+    <button id="no"><span class="dot"><svg aria-hidden="true"><use href="#h"/></svg></span>Not now</button>
+    <button id="yes"><span class="hint"><b>Tap here</b><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M15 3v27M4 19l11 11 11-11"/></svg></span><span class="dot"><svg aria-hidden="true"><use href="#h"/></svg></span>Answer</button>
+  </div>
+</div>
+
+<div id="bar"><i></i>Sorry... <span id="time">00:00</span></div>
+<main id="letter">
+  <p>Okay look, please listen to this with a little attention. Every time we fight or something happens, I try, every single time we talk, to stay conscious of not saying or doing anything that would make you feel bad, hurt you, or make you cry.</p>
+  <p>Okay, the scenario I gave was wrong. I wasn't trying to prove myself right, or to prove anyone wrong. I was just asking you one thing: how are the two the same, a kiss and holding hands? Maybe something I said made you feel like I was attacking you or trying to belittle you. It could have felt that way. And if you feel that I do something like this every time and then try to make it up to you, well, it's my responsibility to make it up to you when you feel bad. I never had any intention of hurting you.</p>
+  <p>Today was a really beautiful day, I know. I'm very sick myself. And I don't want to fight with you, I swear to Allah. If you don't believe that, please forgive me. If you know me at all, then at least understand this much: I have no wish to fight with you.</p>
+  <p>I was just wondering how the two are the same, and I wanted to ask you. But you felt I was attacking you. I'm extremely sorry. If you want to forgive me, then please at least give me a call. I'm waiting for just one call. It gets really overwhelming for me too, that I hurt you this much, that I end up doing it without even knowing.</p>
+</main>
+<section id="ask">
+  <svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><use href="#h"/></svg>
+  <h2>Ekta call deo please, Raisapakhi, please.</h2>
+  <a id="dial" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h"/></svg>Call me</a>
+</section>
+<audio id="music" loop preload="auto"></audio>
+
+<script>
+{
+  const PHONE = "";  // e.g. "+8801XXXXXXXXX": shows a Call me button at the end
+  const SONG = "";   // e.g. "song.mp3": plays when the call is answered
+
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (PHONE) { $("dial").href = "tel:" + PHONE; $("dial").hidden = false; }
+  if (SONG) $("music").src = SONG;
+
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("on"); }), {rootMargin: "0px 0px -28% 0px"});
+
+  $("yes").onclick = () => {
+    if ($("call").classList.contains("gone")) return;
+    if (SONG) $("music").play().catch(() => {});
+    $("call").classList.add("gone");
+    document.body.classList.remove("ringing");
+    document.querySelectorAll("#letter p").forEach(p => seen.observe(p));
+    const t0 = Date.now();
+    setInterval(() => {
+      const s = Math.floor((Date.now() - t0) / 1000), two = n => String(n).padStart(2, "0");
+      $("time").textContent = two(Math.floor(s / 60)) + ":" + two(s % 60);
+    }, 1000);
+  };
+  $("no").onclick = () => { $("state").textContent = "It's okay. Answer whenever you're ready."; };
+
+  // quiet rain
+  const c = $("rain"), x = c.getContext("2d");
+  let drops = [];
+  const size = () => {
+    c.width = innerWidth; c.height = innerHeight;
+    drops = Array.from({length: Math.min(90, innerWidth / 9)}, () => ({x: Math.random() * c.width, y: Math.random() * c.height, l: 10 + Math.random() * 22, v: 2 + Math.random() * 3}));
+    draw();
+  };
+  const draw = () => {
+    x.clearRect(0, 0, c.width, c.height);
+    x.strokeStyle = "#ffe0c02e"; x.beginPath();
+    for (const d of drops) { x.moveTo(d.x, d.y); x.lineTo(d.x, d.y + d.l); d.y += d.v; if (d.y > c.height) d.y = -d.l; }
+    x.stroke();
+  };
+  const loop = () => { draw(); requestAnimationFrame(loop); };
+  addEventListener("resize", size); size();
+  if (!calm) loop();
+}
+</script>
+</body>
+</html>
